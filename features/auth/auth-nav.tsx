@@ -20,6 +20,9 @@ export async function AuthNav() {
 
   return (
     <>
+      <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/saved" />}>
+        저장한 글
+      </Button>
       <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/settings" />}>
         설정
       </Button>

@@ -38,8 +38,8 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims()
   const user = data?.claims
 
-  // Only /settings requires a signed-in user; every other route stays public.
-  if (!user && request.nextUrl.pathname.startsWith('/settings')) {
+  // Only /settings and /saved require a signed-in user; every other route stays public.
+  if (!user && /^\/(settings|saved)(\/|$)/.test(request.nextUrl.pathname)) {
     const url = request.nextUrl.clone()
     url.pathname = '/auth/login'
     url.search = `?next=${encodeURIComponent(request.nextUrl.pathname)}`
